@@ -1,0 +1,100 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLAX HUB | Delta Executor Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-base: #060101;
+            --primary: #ff2222;
+            --primary-glow: rgba(255, 34, 34, 0.6);
+            --card-glass: rgba(28, 6, 6, 0.7);
+        }
+        body { background-color: var(--bg-base); font-family: 'Outfit', sans-serif; color: white; overflow-x: hidden; }
+        .glass-panel { background: var(--card-glass); backdrop-filter: blur(12px); border: 1px solid #440000; }
+        .btn-delta { box-shadow: 0 0 20px var(--primary-glow); background: var(--primary); transition: 0.3s; }
+        .btn-delta:hover { transform: scale(1.05); background: #ff4444; }
+        #radar { border: 1px solid #330000; background: radial-gradient(circle, #1a0000 0%, #060101 100%); }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <!-- الرادار (تم الحفاظ عليه من التصميم الأصلي) -->
+    <canvas id="radar" class="fixed top-5 left-5 w-32 h-32 rounded-full opacity-50 z-50"></canvas>
+
+    <header class="flex justify-between items-center mb-16">
+        <h1 class="text-3xl font-extrabold tracking-tighter">SLAX <span class="text-[var(--primary)]">HUB</span></h1>
+        <button id="soundToggle" class="p-3 rounded-full border border-[var(--primary)] bg-black/50">
+            <svg id="soundIcon" class="w-6 h-6 fill-white" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+        </button>
+    </header>
+
+    <main class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <!-- قسم هاك دلتا -->
+        <section class="glass-panel p-8 rounded-3xl">
+            <h2 class="text-4xl font-bold mb-6">Delta <span class="text-[var(--primary)]">Executor</span></h2>
+            <p class="text-gray-400 mb-8 leading-relaxed">
+                الجيل الجديد من منصات التنفيذ. تم تصميم Delta ليكون الأسرع والأكثر استقراراً في عالم الألعاب، مع دعم كامل للسكربتات المعقدة وتجاوز حماية متطور.
+            </p>
+            
+            <div class="grid grid-cols-2 gap-4 mb-8">
+                <div class="p-4 bg-black/40 rounded-xl border border-red-900/30">
+                    <h4 class="font-bold text-[var(--primary)]">استقرار عالي</h4>
+                    <p class="text-[10px] text-gray-400">بدون كراشات أثناء اللعب</p>
+                </div>
+                <div class="p-4 bg-black/40 rounded-xl border border-red-900/30">
+                    <h4 class="font-bold text-[var(--primary)]">تحديث تلقائي</h4>
+                    <p class="text-[10px] text-gray-400">دعم فوري للتحديثات</p>
+                </div>
+            </div>
+
+            <a href="#" class="btn-delta block w-full py-5 rounded-2xl text-center font-bold text-xl uppercase tracking-widest">
+                تنزيل Delta الآن
+            </a>
+        </section>
+
+        <!-- قسم الميزات التفصيلية -->
+        <section class="space-y-6">
+            <div class="glass-panel p-6 rounded-2xl">
+                <h3 class="text-xl font-semibold mb-4 border-b border-red-900 pb-2">مميزات Delta الحصرية</h3>
+                <ul class="space-y-4 text-sm text-gray-300">
+                    <li>• محرك تنفيذ (Execution Engine) فائق السرعة لجميع الـ API.</li>
+                    <li>• واجهة مستخدم (UI) قابلة للتخصيص بالكامل.</li>
+                    <li>• حماية ضد الحظر (Anti-Ban) متطورة تتحدث لحظياً.</li>
+                    <li>• متصفح سكربتات مدمج مع مكتبة واسعة.</li>
+                    <li>• دعم لغات برمجة متعددة داخل بيئة التنفيذ.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // تفعيل الرادار
+        const canvas = document.getElementById('radar');
+        const ctx = canvas.getContext('2d');
+        function drawRadar() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#ff2222';
+            ctx.beginPath();
+            ctx.arc(64, 64, 50, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.fillStyle = 'rgba(255,34,34,0.2)';
+            ctx.fill();
+            requestAnimationFrame(drawRadar);
+        }
+        drawRadar();
+
+        // التحكم بالصوت
+        const soundToggle = document.getElementById('soundToggle');
+        soundToggle.addEventListener('click', () => {
+            alert('تم تفعيل التأثيرات الصوتية لـ Delta!');
+        });
+    </script>
+</body>
+</html>
+
+```
